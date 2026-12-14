@@ -1,0 +1,33 @@
+<p>Jooje is a simple, private baby tracker. It has no internet permission, no ads and no analytics: everything you log stays on your phone.</p>
+
+<p><b>Log the day with one tap</b></p>
+<ul>
+<li>Breastfeeding (left, right or both sides) and sleep with live timers</li>
+<li>Bottles and pumping in ml, solids, diapers (wet, dirty or both), temperature, medicine and notes</li>
+<li>See at a glance how long ago the last feed and diaper were, and how long your baby has been awake or asleep</li>
+<li>Share a plain-text summary of the day</li>
+</ul>
+
+<p><b>History and statistics</b></p>
+<ul>
+<li>A timeline grouped by day, with filters by type; tap any entry to edit or delete it</li>
+<li>7-day charts of feeds, bottle volume, sleep and diapers, comparing today with the previous 6 days</li>
+<li>A 24-hour rhythm chart showing sleep, feeds and diapers for each day</li>
+</ul>
+
+<p><b>Growth charts</b></p>
+<ul>
+<li>WHO Child Growth Standards percentile curves (3rd to 97th) for weight, length/height, head circumference and weight-for-length, from birth to 5 years</li>
+<li>Each measurement shows its percentile</li>
+<li>Corrected age for babies born early</li>
+</ul>
+
+<p><b>More</b></p>
+<ul>
+<li>Several babies, with a quick switcher</li>
+<li>Optional feeding reminders 2–4 hours after the last feed</li>
+<li>JSON backup and restore through the system file picker</li>
+<li>Material You colours and dark theme</li>
+</ul>
+
+<p>The growth charts are for information only and do not replace advice from a health professional.</p>

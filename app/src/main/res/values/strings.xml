@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Jooje</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_history">History</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_growth">Growth</string>
+    <string name="nav_settings">Settings</string>
+    <string name="switch_baby">Switch baby</string>
+
+    <!-- Event types -->
+    <string name="type_breast">Breastfeed</string>
+    <string name="type_bottle">Bottle</string>
+    <string name="type_solid">Solids</string>
+    <string name="type_pump">Pump</string>
+    <string name="type_diaper">Diaper</string>
+    <string name="type_sleep">Sleep</string>
+    <string name="type_temperature">Temperature</string>
+    <string name="type_medicine">Medicine</string>
+    <string name="type_note">Note</string>
+
+    <string name="side_left">Left</string>
+    <string name="side_right">Right</string>
+    <string name="side_both">Both</string>
+    <string name="diaper_wet">Wet</string>
+    <string name="diaper_dirty">Dirty</string>
+    <string name="diaper_both">Wet + dirty</string>
+
+    <!-- Units. %1$s is an already formatted number. Kept here so imperial units can be added later. -->
+    <string name="unit_ml">%1$s ml</string>
+    <string name="unit_kg">%1$s kg</string>
+    <string name="unit_cm">%1$s cm</string>
+    <string name="unit_celsius">%1$s °C</string>
+
+    <!-- Durations -->
+    <string name="duration_h_min">%1$d h %2$d min</string>
+    <string name="duration_h">%1$d h</string>
+    <string name="duration_min">%1$d min</string>
+    <string name="duration_less_than_min">&lt;1 min</string>
+    <string name="duration_days_h">%1$d d %2$d h</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="ago">%1$s ago</string>
+
+    <!-- Today -->
+    <string name="no_baby_title">Welcome to Jooje</string>
+    <string name="no_baby_text">Add your baby to start logging feeds, sleep and diapers. Everything stays on this phone.</string>
+    <string name="add_baby">Add baby</string>
+    <string name="running">Running</string>
+    <string name="stop">Stop</string>
+    <string name="since_last_feed">Last feed</string>
+    <string name="since_last_diaper">Last diaper</string>
+    <string name="sleeping_for">Sleeping</string>
+    <string name="awake_for">Awake</string>
+    <string name="never">Not logged yet</string>
+    <string name="quick_log">Log</string>
+    <string name="todays_totals">Today so far</string>
+    <string name="total_feeds">Feeds</string>
+    <string name="total_bottle">Bottle</string>
+    <string name="total_breast">Breastfeeding</string>
+    <string name="total_sleep">Sleep</string>
+    <string name="total_diapers">Diapers</string>
+    <!-- "wet" and "dirty" are adjectives describing diapers, so no plural forms are needed. -->
+    <string name="total_diapers_detail" tools:ignore="PluralsCandidate">%1$d (%2$d wet, %3$d dirty)</string>
+    <string name="total_solids">Solids</string>
+    <string name="total_pump">Pumped</string>
+    <string name="share_today">Share today\'s summary</string>
+    <string name="share_chooser">Share summary</string>
+    <string name="share_header">%1$s – %2$s</string>
+    <string name="share_line">%1$s: %2$s</string>
+
+    <!-- Editor -->
+    <string name="new_entry">New: %1$s</string>
+    <string name="edit_entry">Edit: %1$s</string>
+    <string name="duration_minutes">Duration (min)</string>
+    <string name="amount_ml">Amount (ml)</string>
+    <string name="temperature_c">Temperature (°C)</string>
+    <string name="note">Note</string>
+    <string name="medicine_hint">Name and dose</string>
+    <string name="food_hint">What was eaten</string>
+    <string name="start_timer">Start timer</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="timer_running_since">Timer running since %1$s</string>
+    <string name="error_number">Enter a number such as 3.5 or 3,5</string>
+    <string name="error_required">Required</string>
+    <string name="error_duration">Enter the duration in minutes, or start a timer</string>
+    <string name="delete_entry_title">Delete this entry?</string>
+    <string name="delete_entry_text">This cannot be undone.</string>
+
+    <!-- History -->
+    <string name="filter_all">All</string>
+    <string name="history_empty">Nothing logged yet.</string>
+    <string name="history_empty_filtered">No entries of the selected types.</string>
+
+    <!-- Stats -->
+    <string name="stats_feeds">Feeds per day</string>
+    <string name="stats_bottle">Bottle (ml per day)</string>
+    <string name="stats_sleep">Sleep (hours per day)</string>
+    <string name="stats_diapers">Diapers per day</string>
+    <string name="stats_today_vs_avg">Today %1$s · 6-day average %2$s</string>
+    <string name="stats_schedule">Daily rhythm (24 h)</string>
+    <string name="legend_sleep">Sleep</string>
+    <string name="legend_feed">Feed</string>
+    <string name="legend_diaper">Diaper</string>
+    <string name="legend_today">Today</string>
+    <string name="legend_average">Average of previous 6 days</string>
+
+    <!-- Growth -->
+    <string name="chart_weight_for_age">Weight</string>
+    <string name="chart_length_for_age">Length/height</string>
+    <string name="chart_head_for_age">Head</string>
+    <string name="chart_weight_for_length">Weight for length</string>
+    <string name="corrected_age">Corrected age</string>
+    <string name="corrected_age_info">Born %1$s early: plotted against corrected age up to 24 months.</string>
+    <string name="weeks_days">%1$s %2$s</string>
+    <plurals name="weeks">
+        <item quantity="one">%d week</item>
+        <item quantity="other">%d weeks</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="add_measurement">Add measurement</string>
+    <string name="edit_measurement">Edit measurement</string>
+    <string name="weight_kg">Weight (kg)</string>
+    <string name="length_cm">Length/height (cm)</string>
+    <string name="head_cm">Head circumference (cm)</string>
+    <string name="error_one_value">Enter at least one measurement</string>
+    <string name="measurements">Measurements</string>
+    <string name="no_measurements">No measurements yet.</string>
+    <string name="percentile">%1$s percentile</string>
+    <string name="percentile_below">below 0.1st percentile</string>
+    <string name="percentile_above">above 99.9th percentile</string>
+    <string name="beyond_3sd">beyond 3 SD – please check</string>
+    <string name="outside_reference">outside the WHO range</string>
+    <string name="ordinal_st">%1$sst</string>
+    <string name="ordinal_nd">%1$snd</string>
+    <string name="ordinal_rd">%1$srd</string>
+    <string name="ordinal_th">%1$sth</string>
+    <string name="age_axis_months">Age (months)</string>
+    <string name="length_axis">Length (cm)</string>
+    <string name="growth_disclaimer">These charts are for information only. They do not replace advice from a doctor, midwife or health visitor.</string>
+    <string name="growth_source">WHO Child Growth Standards (2006). Lines: 3rd, 15th, 50th, 85th and 97th percentiles; shading beyond ±2 SD.</string>
+    <string name="wfl_note">Weight-for-length uses measurements taken before 2 years of age.</string>
+    <string name="age_at">%1$s · age %2$s</string>
+    <string name="age_months_days">%1$d mo %2$d d</string>
+    <string name="age_years_months">%1$d y %2$d mo</string>
+
+    <!-- Babies -->
+    <string name="edit_baby">Edit baby</string>
+    <string name="name">Name</string>
+    <string name="birth_date">Date of birth</string>
+    <string name="due_date">Due date (if born early)</string>
+    <string name="due_date_none">Not set</string>
+    <string name="clear">Clear</string>
+    <string name="sex">Sex (for growth charts)</string>
+    <string name="sex_male">Boy</string>
+    <string name="sex_female">Girl</string>
+    <string name="delete_baby_title">Delete %1$s?</string>
+    <string name="delete_baby_text">All entries and measurements for this baby will be deleted. This cannot be undone.</string>
+    <string name="born">Born %1$s</string>
+    <string name="babies">Babies</string>
+
+    <!-- Settings -->
+    <string name="reminders">Feeding reminders</string>
+    <string name="reminders_text">Notify when this long has passed since the start of the last feed.</string>
+    <string name="reminder_interval">Remind after</string>
+    <string name="reminder_permission_denied">Notifications are turned off for Jooje. Allow them in the system settings to get reminders.</string>
+    <string name="reminder_channel">Feeding reminders</string>
+    <string name="reminder_title">Feeding time for %1$s?</string>
+    <string name="reminder_text">Last feed started at %1$s (%2$s ago).</string>
+    <string name="backup">Backup</string>
+    <string name="backup_text">Save all data to a JSON file, or restore it on this or another phone.</string>
+    <string name="export_backup">Export</string>
+    <string name="import_backup">Import</string>
+    <string name="import_confirm_title">Replace all data?</string>
+    <string name="import_confirm_text">Importing deletes every baby, entry and measurement on this phone and replaces them with the backup.</string>
+    <string name="import_replace">Replace</string>
+    <string name="export_done">Backup saved (%1$s).</string>
+    <string name="import_done">Backup restored: %1$s, %2$s.</string>
+    <plurals name="n_entries">
+        <item quantity="one">%d entry</item>
+        <item quantity="other">%d entries</item>
+    </plurals>
+    <plurals name="n_babies">
+        <item quantity="one">%d baby</item>
+        <item quantity="other">%d babies</item>
+    </plurals>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_privacy">Jooje has no internet access, no ads and no analytics. Your data never leaves this phone unless you export it.</string>
+    <string name="about_license">Jooje is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed WITHOUT ANY WARRANTY; see the licence for details.</string>
+    <string name="about_data">Growth charts use the WHO Child Growth Standards (World Health Organization, 2006), using the LMS tables from WHO\'s anthro package (GPL-3.0). Jooje is not affiliated with or endorsed by WHO.</string>
+    <string name="about_icons">Some icons are from Google\'s Material Icons (Apache License 2.0).</string>
+</resources>
