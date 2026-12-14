@@ -2,6 +2,7 @@ name: Build
 
 on:
   push:
+    branches: ["**"]  # version tags are built by release.yml
   pull_request:
   workflow_dispatch:
 

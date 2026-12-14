@@ -1,10 +1,28 @@
 # Jooje
 
 A private, open-source baby tracker for Android. Log feeds, sleep, diapers and more,
-see daily statistics, and follow growth on WHO percentile charts. There is no internet
+see daily statistics, and follow growth on WHO or CDC percentile charts. There is no internet
 access, no ads, no analytics and no Google Play Services.
 
 *Jooje* (جوجه) is Persian for "chick".
+
+## Screenshots
+
+<p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="Today: running sleep timer, time since the last feed and diaper, and log buttons">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="History grouped by day">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Stats: 7-day bar charts with the average of the previous 6 days">
+</p>
+<p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="200" alt="WHO weight-for-age chart from birth to 9 years with the measurements">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="The same chart zoomed in around 5 years">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="200" alt="CDC height-for-age chart">
+</p>
+<p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="200" alt="Measurement list with coloured W, H and HC values, percentiles and a note">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="200" alt="Measurement list with dates in the Persian (Khorshidi) calendar">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/9.png" width="200" alt="Settings: babies, reminders and the calendar choice">
+</p>
 
 ## Features
 
@@ -21,14 +39,23 @@ access, no ads, no analytics and no Google Play Services.
   with the average of the previous 6 days, and a 24-hour rhythm chart (one row per day:
   sleep blocks, feed dots, diaper ticks). Sleep that crosses midnight is split between
   the two days.
-- **Growth**: WHO Child Growth Standards charts for weight-for-age,
-  length/height-for-age, head circumference-for-age and weight-for-length. They show the
-  3rd, 15th, 50th, 85th and 97th percentile curves, shade the area beyond ±2 SD, and
-  give the percentile of every measurement. Corrected age is available for babies born
-  early (up to 24 months).
+- **Growth**: percentile charts for weight-for-age, length/height-for-age, head
+  circumference-for-age and weight-for-length, from one of two references:
+  - **WHO**: the Child Growth Standards from birth to 5 years, continued by the WHO
+    Reference 2007 (weight to 10 years, height to 19 years);
+  - **CDC (US)**: the CDC 2000 charts, infant charts to 2 years, then 2–20 years
+    (head circumference to 3 years).
+
+  They show the 3rd, 15th, 50th, 85th and 97th percentile curves, shade the area beyond
+  ±2 SD, and give the percentile of every measurement. A dashed line marks where one
+  table hands over to the next. Charts zoom with a pinch, a double-tap or the buttons
+  below them. Each measurement can have a name or note; in the list, weight (W),
+  length/height (H), head circumference (HC) and age have their own colours. Corrected
+  age is available for babies born early (up to 24 months).
 - **Settings**: several babies with a switcher in the top bar, feeding reminders
-  (2–4 h after the start of the last feed), JSON backup export and import through the
-  system file picker, and an About section.
+  (2–4 h after the start of the last feed), the calendar (Gregorian, or Persian (Khorshidi,
+  the Solar Hijri calendar), chosen automatically on a phone set to Persian), JSON backup export and import
+  through the system file picker, and an About section.
 - Material 3 with dynamic colour on Android 12+, light and dark theme, all strings in
   `strings.xml` ready for translation.
 
@@ -39,6 +66,8 @@ access, no ads, no analytics and no Google Play Services.
 - Data is kept in a local database on the phone. Android cloud backup is turned off.
   A direct phone-to-phone transfer, when setting up a new phone, keeps the data.
 - A JSON backup is written only when you export one, to a place you choose.
+  It is plain JSON with readable dates ("2026-12-14") and UTC times
+  ("2026-12-14T08:30:00Z"), format version 2; version 1 files from Jooje 0.1 still import.
 - The only permissions are notifications (for reminders, requested when you turn
   them on) and starting at boot (to set reminder alarms again after a restart).
 
@@ -63,16 +92,18 @@ runs the tests and lint, and uploads the debug APK as an artifact.
 ### Project layout
 
 ```
-app/src/main/java/io/github/jooje/
+app/src/main/java/io/github/mhdzli/jooje/
   data/        Room entities, DAOs, database, preferences
   domain/      Pure Kotlin logic: daily statistics, backup format, decimal input,
                reminder timing
-  domain/growth/  LMS maths, WHO table loader, corrected age, chart model
+  domain/growth/  LMS maths, references and table loader, corrected age, chart model
+               and zoom
   reminders/   AlarmManager scheduling, notification and boot receivers
   ui/          Compose screens, charts, dialogs, theme and formatting
 app/src/main/assets/who/   WHO LMS tables (CSV), see the README there
+app/src/main/assets/cdc/   CDC 2000 LMS tables (CSV), see the README there
 app/schemas/               Exported Room schemas, for future migrations
-tools/anthro_to_csv.py     Regenerates the CSV tables from WHO's anthro package
+tools/growth_tables.py     Regenerates all the CSV tables from their sources
 ```
 
 ### Notes for contributors
@@ -85,27 +116,32 @@ tools/anthro_to_csv.py     Regenerates the CSV tables from WHO's anthro package
 
 ## Growth chart maths
 
-For each age (or length), the WHO tables give L (Box-Cox power), M (median) and
-S (coefficient of variation).
+For each age (or length), the WHO and CDC tables give L (Box-Cox power), M (median)
+and S (coefficient of variation). Every table is stored with ages in days; monthly
+ages are converted with 30.4375 days per month, as WHO and CDC count them.
 
 - Value at z-score Z: `X = M·(1 + L·S·Z)^(1/L)`, or `X = M·exp(S·Z)` when L = 0.
 - z-score of a measurement: `z = ((X/M)^L − 1) / (L·S)`; percentile = Φ(z).
-- For weight-for-age and weight-for-length, WHO's restricted method is used beyond
+- With the WHO reference, for weight-for-age and weight-for-length, WHO's restricted
+  method is used beyond
   ±3 SD: `z* = 3 + (X − SD3)/(SD3 − SD2)` above, and
   `z* = −3 + (X − SD3neg)/(SD2neg − SD3neg)` below. Such values are marked
-  "beyond 3 SD – please check".
-- Ages between table rows, and lengths between the 0.1 cm rows, are linearly
-  interpolated. Nothing is extrapolated: measurements after 5 years (day 1826), or
-  outside 45–110 cm for weight-for-length, are listed as outside the WHO range.
-  Weight-for-length is used only for measurements taken before 2 years.
+  "beyond 3 SD – please check". The CDC reference uses the plain LMS z-score.
+- A chart may join tables: WHO's 0–5 standards end at day 1826 and the 2007
+  reference starts at 60 months (day 1826.25); CDC's infant charts are used below
+  24 months and its 2–20 year charts from 24 months.
+- Ages between table rows, and lengths between rows, are linearly interpolated.
+  Nothing is extrapolated: measurements outside a chart's range (for example WHO
+  weight after 10 years) are listed as outside it. Weight-for-length is used for
+  measurements taken before 2 years (WHO) or 3 years (CDC).
 - Corrected age = actual age − (due date − birth date). It is used up to an actual
   age of 24 months.
 
 The unit tests check the formulas (including the spec's example L = −0.1600954,
 M = 9.4765003, S = 0.11218624 → 5th percentile 7.90 kg; those particular parameters
 are CDC 2000 values for boys at 9.5 months). They also check the round trip
-value → z → value, and compare computed curves with the SD columns that WHO publishes
-in its "expanded tables" on who.int.
+value → z → value, compare computed curves with the SD columns that WHO publishes
+in its "expanded tables" on who.int, and check the joins between tables.
 
 **The charts are for information only and do not replace advice from a doctor,
 midwife or health visitor.**
@@ -118,30 +154,48 @@ midwife or health visitor.**
   [`anthro`](https://github.com/WorldHealthOrganization/anthro), files
   `data-raw/growthstandards/*.txt` at commit `b776d8a12b1c97369c748b561159fd2ec4f4db58`.
   WHO is the copyright holder and publishes the package under **GPL-3.0**.
-  `tools/anthro_to_csv.py` converts them to the CSV files in `app/src/main/assets/who/`.
-  Only these data tables are used, not the package's code or the WHO Anthro desktop
-  software.
+- **WHO Reference 2007** for 5–19 years. Weight-for-age (61–120 months) and
+  height-for-age (61–228 months) come from WHO's R package
+  [`anthroplus`](https://github.com/WorldHealthOrganization/anthroplus), files
+  `data-raw/growthstandards/wfawho2007.txt` and `hfawho2007.txt` at commit
+  `7cfcdb39026e9a55de55732bc3cf14c82261bcf7`, © WHO, **GPL-3.0 or later**.
+- **CDC 2000 growth charts** (US Centers for Disease Control and Prevention): the LMS
+  files `wtageinf.csv`, `lenageinf.csv`, `hcageinf.csv`, `wtleninf.csv`, `wtage.csv` and
+  `statage.csv` from <https://www.cdc.gov/growthcharts/data/zscore/>. A work of the US
+  government, in the **public domain**.
+
+  `tools/growth_tables.py` converts all of these to the CSV files in
+  `app/src/main/assets/`. Only the data tables are used, not the packages' code or
+  the WHO Anthro desktop software.
 
   The tables were checked against the "expanded tables" that WHO publishes as Excel
   files on <https://www.who.int/tools/child-growth-standards/standards>: all 12,264
   rows that both cover are identical. (The Excel files run on to day 1856; `anthro`
   stops at day 1826, exactly 5 years.)
 
-  Jooje is not affiliated with or endorsed by WHO.
+  The CDC files downloaded from cdc.gov were compared with the Internet Archive's
+  copies of the same URLs: every L, M and S value is identical.
+
+  Jooje is not affiliated with or endorsed by WHO or the CDC.
+- **Persian calendar**: conversion with Kazimierz M. Borkowski's published algorithm
+  (the one used by the common "jalaali" libraries), checked in the unit tests against
+  ICU for every day from 1900 to 2100.
 - **Icons**: navigation and action icons are paths from Google's
   [Material Icons](https://github.com/google/material-design-icons) (Apache License 2.0).
   The launcher icon is original.
 
 ## Naming
 
-Checked in December 2026:
+*Jooje* (جوجه) is Persian for "chick". Checked in December 2026: no app named Jooje on
+Google Play, the Apple App Store or F-Droid (Iranian app stores not checked). The
+application ID is `io.github.mhdzli.jooje`; the source is at <https://github.com/mhdzli/Jooje>.
 
-- **Google Play, Apple App Store, F-Droid**: no app named Jooje.
-- **GitHub**: no project named Jooje, and the account name `jooje` is free. Register
-  it so that the application ID `io.github.jooje` belongs to you.
-- Use the spelling "Jooje": the account `joojeh` is taken, and that spelling is used
-  by unrelated security-tool repositories.
-- Not checked: Iranian app stores (Cafe Bazaar, Myket).
+## Releases
+
+See [fdroid/README.md](fdroid/README.md) for F-Droid and IzzyOnDroid. In short: create
+the signing key once with `bash tools/create-release-key.sh` (it stays outside the
+repository; `keystore.properties` is ignored by git), then `./gradlew assembleRelease`.
+Without a key the release APK is built unsigned, as F-Droid expects.
 
 ## Planned
 
@@ -158,6 +212,7 @@ either version 3 of the License, or (at your option) any later version
 (GPL-3.0-or-later). See [LICENSE](LICENSE).
 
 The WHO tables in `app/src/main/assets/who/` are © World Health Organization and
-licensed under GPL-3.0 (from WHO's `anthro` package); see [Data sources](#data-sources).
-Because they are GPL-3.0 only, a built app that includes them is distributed under
-GPL-3.0.
+licensed under GPL-3.0 (`anthro`) and GPL-3.0-or-later (`anthroplus`); the CDC tables
+in `app/src/main/assets/cdc/` are in the public domain. See [Data sources](#data-sources).
+Because the `anthro` tables are GPL-3.0 only, a built app that includes them is
+distributed under GPL-3.0.

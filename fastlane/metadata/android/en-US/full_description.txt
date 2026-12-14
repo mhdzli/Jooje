@@ -17,14 +17,17 @@
 
 <p><b>Growth charts</b></p>
 <ul>
-<li>WHO Child Growth Standards percentile curves (3rd to 97th) for weight, length/height, head circumference and weight-for-length, from birth to 5 years</li>
-<li>Each measurement shows its percentile</li>
+<li>Percentile curves (3rd to 97th) for weight, length/height, head circumference and weight-for-length</li>
+<li>Choose WHO (birth to 5 years, then weight to 10 and height to 19 years) or the US CDC 2000 charts (to 20 years)</li>
+<li>Pinch or double-tap to zoom the charts</li>
+<li>Each measurement shows its percentile and can have a name or note</li>
 <li>Corrected age for babies born early</li>
 </ul>
 
 <p><b>More</b></p>
 <ul>
 <li>Several babies, with a quick switcher</li>
+<li>Gregorian or Persian (Khorshidi) calendar</li>
 <li>Optional feeding reminders 2–4 hours after the last feed</li>
 <li>JSON backup and restore through the system file picker</li>
 <li>Material You colours and dark theme</li>

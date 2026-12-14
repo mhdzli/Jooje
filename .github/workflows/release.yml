@@ -1,0 +1,99 @@
+name: Release
+
+# Builds a signed APK when a version tag (v0.3.0, ...) is pushed and attaches it to a
+# GitHub release for that tag. Needs four repository secrets (Settings > Secrets and
+# variables > Actions):
+#   JOOJE_KEYSTORE_BASE64    the release keystore, base64-encoded (see fdroid/README.md)
+#   JOOJE_KEYSTORE_PASSWORD  keystore password
+#   JOOJE_KEY_ALIAS          key alias (jooje)
+#   JOOJE_KEY_PASSWORD       key password (same as the keystore password for PKCS12)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches versionName
+        id: version
+        run: |
+          name=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
+          code=$(sed -n 's/^ *versionCode = \([0-9]*\)/\1/p' app/build.gradle.kts)
+          if [ "v$name" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match versionName $name in app/build.gradle.kts"
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Check signing secrets
+        env:
+          KS: ${{ secrets.JOOJE_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.JOOJE_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.JOOJE_KEY_ALIAS }}
+          KP: ${{ secrets.JOOJE_KEY_PASSWORD }}
+        run: |
+          for v in KS KSP KA KP; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Signing secrets are missing; see the comment at the top of release.yml"
+              exit 1
+            fi
+          done
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android platform 37.2
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0"
+
+      - name: Restore the keystore
+        env:
+          KS: ${{ secrets.JOOJE_KEYSTORE_BASE64 }}
+        run: echo "$KS" | base64 -d > "$RUNNER_TEMP/jooje-release.jks"
+
+      - name: Unit tests and signed release APK
+        env:
+          JOOJE_KEYSTORE: ${{ runner.temp }}/jooje-release.jks
+          JOOJE_KEYSTORE_PASSWORD: ${{ secrets.JOOJE_KEYSTORE_PASSWORD }}
+          JOOJE_KEY_ALIAS: ${{ secrets.JOOJE_KEY_ALIAS }}
+          JOOJE_KEY_PASSWORD: ${{ secrets.JOOJE_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
+
+      - name: Verify the signature
+        run: |
+          apk="jooje-${{ steps.version.outputs.name }}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/jooje-release.jks"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="${{ steps.version.outputs.name }}"
+          notes="fastlane/metadata/android/en-US/changelogs/${{ steps.version.outputs.code }}.txt"
+          [ -f "$notes" ] || { echo "Jooje $name" > "$RUNNER_TEMP/notes.txt"; notes="$RUNNER_TEMP/notes.txt"; }
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "jooje-$name.apk" "jooje-$name.apk.sha256" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "jooje-$name.apk" "jooje-$name.apk.sha256" \
+              --title "Jooje $name" --notes-file "$notes" --verify-tag
+          fi

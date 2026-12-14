@@ -137,17 +137,34 @@
     <string name="percentile_below">below 0.1st percentile</string>
     <string name="percentile_above">above 99.9th percentile</string>
     <string name="beyond_3sd">beyond 3 SD – please check</string>
-    <string name="outside_reference">outside the WHO range</string>
+    <string name="outside_reference">outside the chart\'s age or length range</string>
     <string name="ordinal_st">%1$sst</string>
     <string name="ordinal_nd">%1$snd</string>
     <string name="ordinal_rd">%1$srd</string>
     <string name="ordinal_th">%1$sth</string>
     <string name="age_axis_months">Age (months)</string>
+    <string name="age_axis_years">Age (years)</string>
     <string name="length_axis">Length (cm)</string>
     <string name="growth_disclaimer">These charts are for information only. They do not replace advice from a doctor, midwife or health visitor.</string>
-    <string name="growth_source">WHO Child Growth Standards (2006). Lines: 3rd, 15th, 50th, 85th and 97th percentiles; shading beyond ±2 SD.</string>
+    <string name="growth_source_who">WHO Child Growth Standards (2006) to 5 years, then WHO Reference 2007 (weight to 10 years, height to 19 years; dashed line at 5 years). Lines: 3rd, 15th, 50th, 85th and 97th percentiles; shading beyond ±2 SD.</string>
+    <string name="growth_source_cdc">CDC 2000 growth charts (United States): infant charts to 2 years, then 2–20 years (dashed line at 2 years); head circumference to 3 years. Lines: 3rd, 15th, 50th, 85th and 97th percentiles; shading beyond ±2 SD.</string>
     <string name="wfl_note">Weight-for-length uses measurements taken before 2 years of age.</string>
-    <string name="age_at">%1$s · age %2$s</string>
+    <string name="wfl_note_cdc">Weight-for-length uses measurements taken before 3 years of age.</string>
+    <string name="growth_reference">Growth charts</string>
+    <string name="reference_who">WHO</string>
+    <string name="reference_cdc">CDC (US)</string>
+    <string name="growth_reference_text">The CDC itself recommends the WHO charts for children under 2, also in the United States; its own charts are used there for older children.</string>
+    <!-- Short labels in the measurement list: weight, length/height, head circumference. -->
+    <string name="abbr_weight">W</string>
+    <string name="abbr_height">H</string>
+    <string name="abbr_head">HC</string>
+    <string name="abbr_legend">W weight · H length/height · HC head circumference</string>
+    <string name="age_short">age %1$s</string>
+    <string name="zoom_in">Zoom in</string>
+    <string name="zoom_out">Zoom out</string>
+    <string name="zoom_reset">Reset zoom</string>
+    <string name="zoom_hint">Pinch or double-tap to zoom; drag to move when zoomed.</string>
+    <string name="measurement_note">Name or note (optional)</string>
     <string name="age_months_days">%1$d mo %2$d d</string>
     <string name="age_years_months">%1$d y %2$d mo</string>
 
@@ -170,6 +187,11 @@
     <string name="reminders">Feeding reminders</string>
     <string name="reminders_text">Notify when this long has passed since the start of the last feed.</string>
     <string name="reminder_interval">Remind after</string>
+    <string name="calendar">Calendar</string>
+    <string name="calendar_auto">Automatic</string>
+    <string name="calendar_gregorian">Gregorian</string>
+    <string name="calendar_persian">Persian (Khorshidi)</string>
+    <string name="calendar_example">Today: %1$s. Automatic uses the Persian calendar when the phone\'s language is Persian.</string>
     <string name="reminder_permission_denied">Notifications are turned off for Jooje. Allow them in the system settings to get reminders.</string>
     <string name="reminder_channel">Feeding reminders</string>
     <string name="reminder_title">Feeding time for %1$s?</string>
@@ -196,6 +218,6 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_privacy">Jooje has no internet access, no ads and no analytics. Your data never leaves this phone unless you export it.</string>
     <string name="about_license">Jooje is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It is distributed WITHOUT ANY WARRANTY; see the licence for details.</string>
-    <string name="about_data">Growth charts use the WHO Child Growth Standards (World Health Organization, 2006), using the LMS tables from WHO\'s anthro package (GPL-3.0). Jooje is not affiliated with or endorsed by WHO.</string>
+    <string name="about_data">Growth charts: WHO Child Growth Standards (2006) and WHO Reference 2007, from WHO\'s anthro and anthroplus packages (GPL-3.0); CDC 2000 growth charts (public domain). Jooje is not affiliated with or endorsed by WHO or the CDC.</string>
     <string name="about_icons">Some icons are from Google\'s Material Icons (Apache License 2.0).</string>
 </resources>

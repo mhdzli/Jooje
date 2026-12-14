@@ -9,9 +9,11 @@ lifecycle = "2.11.1"
 room = "2.8.5"
 coroutines = "1.11.0"
 junit = "4.13.2"
+icu4j = "79.1"
 orgJson = "20261213"
 
 [libraries]
+icu4j = { group = "com.ibm.icu", name = "icu4j", version.ref = "icu4j" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }

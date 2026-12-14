@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -6,21 +8,48 @@ plugins {
 }
 
 android {
-    namespace = "io.github.jooje"
+    namespace = "io.github.mhdzli.jooje"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "io.github.jooje"
+        applicationId = "io.github.mhdzli.jooje"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
+    }
+
+    // Release signing. The key never goes into the repository: its location and passwords
+    // are read from keystore.properties in the project root (ignored by git), or from the
+    // JOOJE_KEYSTORE* environment variables. Without either, the release APK is left
+    // unsigned, which is what F-Droid expects (it signs with its own key).
+    val signing = Properties().apply {
+        val file = rootProject.file("keystore.properties")
+        if (file.isFile) file.inputStream().use { load(it) }
+        System.getenv("JOOJE_KEYSTORE")?.let { setProperty("storeFile", it) }
+        System.getenv("JOOJE_KEYSTORE_PASSWORD")?.let { setProperty("storePassword", it) }
+        System.getenv("JOOJE_KEY_ALIAS")?.let { setProperty("keyAlias", it) }
+        System.getenv("JOOJE_KEY_PASSWORD")?.let { setProperty("keyPassword", it) }
+    }
+    val hasReleaseKey = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+        .all { !signing.getProperty(it).isNullOrBlank() }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(signing.getProperty("storeFile"))
+                storePassword = signing.getProperty("storePassword")
+                keyAlias = signing.getProperty("keyAlias")
+                keyPassword = signing.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (hasReleaseKey) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -75,4 +104,5 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
+    testImplementation(libs.icu4j) // reference for the Persian calendar test only
 }

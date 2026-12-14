@@ -1,0 +1,6 @@
+- Growth charts zoom: pinch, double-tap or the zoom buttons
+- WHO charts continue past 5 years: weight to 10 years, height to 19 years (WHO Reference 2007)
+- New option: US CDC 2000 growth charts (to 20 years)
+- Measurements can have a name or note; the list uses coloured W, H, HC and age labels
+- Persian (Khorshidi) calendar, chosen automatically on a phone set to Persian
+- Backups use readable dates; older backups still import
