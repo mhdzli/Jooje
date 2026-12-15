@@ -17,8 +17,8 @@ android {
         applicationId = "io.github.mhdzli.jooje"
         minSdk = 26
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     // Release signing. The key never goes into the repository: its location and passwords
@@ -61,6 +61,16 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Languages: every res/values-xx folder is added to Android's per-app language list.
+    androidResources {
+        generateLocaleConfig = true
+    }
+
+    lint {
+        // An unfinished translation falls back to English; it must not break the build.
+        warning += "MissingTranslation"
+    }
+
     buildFeatures {
         compose = true
     }
@@ -74,6 +84,11 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+}
+
+// TranslationsTest reads the translation files, so a changed text must re-run the tests.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/res").withPropertyName("translations").withPathSensitivity(PathSensitivity.RELATIVE)
 }
 
 kotlin {

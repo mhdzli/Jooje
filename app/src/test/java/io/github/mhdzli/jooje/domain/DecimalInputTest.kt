@@ -16,6 +16,14 @@ class DecimalInputTest {
     }
 
     @Test
+    fun acceptsPersianAndArabicDigits() {
+        assertEquals(3.5, DecimalInput.parse("۳٫۵")!!, 0.0)
+        assertEquals(12.25, DecimalInput.parse("۱۲.۲۵")!!, 0.0)
+        assertEquals(37.5, DecimalInput.parse("٣٧٫٥")!!, 0.0)
+        assertNull(DecimalInput.parse("۱٫۲٫۳"))
+    }
+
+    @Test
     fun rejectsInvalid() {
         for (s in listOf("", "  ", "abc", "1.2.3", "1,2,3", "1.5,2", "3 5", ".", "NaN", "Infinity", "1e5")) {
             assertNull("'$s'", DecimalInput.parse(s))

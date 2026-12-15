@@ -32,7 +32,7 @@ access, no ads, no analytics and no Google Play Services.
 - **Entries**: breastfeed (left/right/both, timed), bottle (ml), solids, pump (ml),
   diaper (wet/dirty/both), sleep (timed), temperature (°C), medicine and notes. Date,
   time, duration, amount, side, contents and note can all be edited. Decimal input
-  accepts both `3.5` and `3,5`.
+  accepts `3.5`, `3,5` and `۳٫۵`.
 - **History**: a timeline grouped by day, with filters by type. Tap an entry to edit
   or delete it.
 - **Stats**: 7-day bar charts (feeds, bottle ml, sleep hours, diapers) comparing today
@@ -56,8 +56,10 @@ access, no ads, no analytics and no Google Play Services.
   (2–4 h after the start of the last feed), the calendar (Gregorian, or Persian (Khorshidi,
   the Solar Hijri calendar), chosen automatically on a phone set to Persian), JSON backup export and import
   through the system file picker, and an About section.
-- Material 3 with dynamic colour on Android 12+, light and dark theme, all strings in
-  `strings.xml` ready for translation.
+- Material 3 with dynamic colour on Android 12+, light and dark theme.
+- **Languages**: English and Persian (فارسی), following the phone's language. On Android
+  13+ a language can also be chosen for Jooje alone, from Settings. See
+  [Adding a language](#adding-a-language).
 
 ## Privacy
 
@@ -183,6 +185,44 @@ midwife or health visitor.**
 - **Icons**: navigation and action icons are paths from Google's
   [Material Icons](https://github.com/google/material-design-icons) (Apache License 2.0).
   The launcher icon is original.
+
+## Adding a language
+
+Adding a language means adding one file; no Kotlin code changes. German (`de`) is the
+example here.
+
+1. **Copy the English texts.** Copy `app/src/main/res/values/strings.xml` to
+   `app/src/main/res/values-de/strings.xml`. The folder is `values-` plus the
+   [two-letter language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes).
+   For a regional variant add `-r` and the country: `values-pt-rBR`.
+2. **Translate the text between the tags.** Leave every `name="..."` as it is.
+   - Keep placeholders such as `%1$s` and `%2$d` exactly. You may change their order:
+     `%2$s – %1$s` is fine.
+   - Write an apostrophe as `\'`, `&` as `&amp;` and `<` as `&lt;`.
+   - `<plurals>`: give the forms your language needs (`one`, `few`, `many`, `other`, ...);
+     `other` is always required. See the
+     [CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html).
+   - `ordinal_st`, `ordinal_nd`, `ordinal_rd` and `ordinal_th` are the English endings in
+     "62nd percentile". Use your language's form in all four: `%1$s.` in German, or just
+     `%1$s` if it needs no ending.
+   - `abbr_weight`, `abbr_height`, `abbr_head` are the short labels in the measurement list.
+   - Right-to-left languages: start each text with a word in your own script. A Latin
+     first word (such as "CDC") turns the whole line left-to-right.
+   - Not finished? Delete the lines you haven't translated. Android shows the English
+     text for them.
+3. **Check it.** `./gradlew testDebugUnitTest lintDebug` fails if a placeholder is wrong
+   or a text name doesn't exist, and lists missing texts as warnings in
+   `app/build/reports/lint-results-debug.html`.
+4. **Look at it on a phone.** Install the debug build and switch the language. Check that
+   long words fit in the bottom bar, the chips and the chart labels.
+5. **Optional: translate the store listing.** Copy `fastlane/metadata/android/en-US/` to
+   `fastlane/metadata/android/de-DE/` (without `images/`, unless you have screenshots in
+   your language) and translate `title.txt` (up to 30 characters), `short_description.txt`
+   (up to 80) and `full_description.txt`.
+
+The rest is automatic: the language appears in Android's per-app language list, and
+numbers, dates, times and layout direction follow it. New English texts go into
+`values/strings.xml` first; never put user-visible text directly in Kotlin code.
 
 ## Naming
 

@@ -41,7 +41,7 @@ import io.github.mhdzli.jooje.ui.format.Fmt
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
-import kotlin.math.roundToLong
+import kotlin.math.roundToInt
 
 /**
  * Create or edit one log entry. For a new entry of a timed type the user can
@@ -63,10 +63,10 @@ fun EventEditor(
 
     var start by rememberSaveable { mutableLongStateOf(initial.startTime) }
     var duration by rememberSaveable {
-        mutableStateOf(initial.endTime?.let { ((it - initial.startTime) / 60_000.0).roundToLong().toString() } ?: "")
+        mutableStateOf(initial.endTime?.let { ((it - initial.startTime) / 60_000.0).roundToInt().let(Fmt::integer) } ?: "")
     }
-    var amount by rememberSaveable { mutableStateOf(initial.amountMl?.let { Fmt.number(it, 1) } ?: "") }
-    var value by rememberSaveable { mutableStateOf(initial.value?.let { Fmt.number(it, 1) } ?: "") }
+    var amount by rememberSaveable { mutableStateOf(initial.amountMl?.let { Fmt.input(it, 1) } ?: "") }
+    var value by rememberSaveable { mutableStateOf(initial.value?.let { Fmt.input(it, 1) } ?: "") }
     var side by rememberSaveable { mutableStateOf(initial.side ?: if (type == EventType.BREAST) Side.LEFT else null) }
     var diaper by rememberSaveable { mutableStateOf(initial.diaperKind ?: if (type == EventType.DIAPER) DiaperKind.WET else null) }
     var note by rememberSaveable { mutableStateOf(initial.note) }

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Persian. Start each text with a Persian word: a Latin first word turns the whole line left-to-right. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">جوجه</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">امروز</string>
+    <string name="nav_history">تاریخچه</string>
+    <string name="nav_stats">آمار</string>
+    <string name="nav_growth">رشد</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="switch_baby">تغییر کودک</string>
+
+    <!-- Event types -->
+    <string name="type_breast">شیر مادر</string>
+    <string name="type_bottle">شیشه شیر</string>
+    <string name="type_solid">غذای کمکی</string>
+    <string name="type_pump">دوشیدن شیر</string>
+    <string name="type_diaper">پوشک</string>
+    <string name="type_sleep">خواب</string>
+    <string name="type_temperature">دمای بدن</string>
+    <string name="type_medicine">دارو</string>
+    <string name="type_note">یادداشت</string>
+
+    <string name="side_left">چپ</string>
+    <string name="side_right">راست</string>
+    <string name="side_both">هر دو</string>
+    <string name="diaper_wet">ادرار</string>
+    <string name="diaper_dirty">مدفوع</string>
+    <string name="diaper_both">هر دو</string>
+
+    <!-- Units -->
+    <string name="unit_ml">%1$s میلی‌لیتر</string>
+    <string name="unit_kg">%1$s کیلوگرم</string>
+    <string name="unit_cm">%1$s سانتی‌متر</string>
+    <string name="unit_celsius">%1$s درجه</string>
+
+    <!-- Durations -->
+    <string name="duration_h_min">%1$d ساعت و %2$d دقیقه</string>
+    <string name="duration_h">%1$d ساعت</string>
+    <string name="duration_min">%1$d دقیقه</string>
+    <string name="duration_less_than_min">کمتر از ۱ دقیقه</string>
+    <string name="duration_days_h">%1$d روز و %2$d ساعت</string>
+    <string name="time_range">%1$s – %2$s</string>
+    <string name="ago">%1$s پیش</string>
+
+    <!-- Today -->
+    <string name="no_baby_title">به جوجه خوش آمدید</string>
+    <string name="no_baby_text">برای ثبت شیر، خواب و پوشک، کودک خود را اضافه کنید. همهٔ اطلاعات فقط روی همین گوشی می‌ماند.</string>
+    <string name="add_baby">افزودن کودک</string>
+    <string name="running">در حال انجام</string>
+    <string name="stop">پایان</string>
+    <string name="since_last_feed">آخرین شیر</string>
+    <string name="since_last_diaper">آخرین پوشک</string>
+    <string name="sleeping_for">خواب</string>
+    <string name="awake_for">بیدار</string>
+    <string name="never">هنوز ثبت نشده</string>
+    <string name="quick_log">ثبت</string>
+    <string name="todays_totals">امروز تا الان</string>
+    <string name="total_feeds">دفعات شیر</string>
+    <string name="total_bottle">شیشه شیر</string>
+    <string name="total_breast">شیر مادر</string>
+    <string name="total_sleep">خواب</string>
+    <string name="total_diapers">پوشک</string>
+    <string name="total_diapers_detail" tools:ignore="PluralsCandidate">%1$d (%2$d ادرار، %3$d مدفوع)</string>
+    <string name="total_solids">غذای کمکی</string>
+    <string name="total_pump">شیر دوشیده‌شده</string>
+    <string name="share_today">هم‌رسانی خلاصهٔ امروز</string>
+    <string name="share_chooser">هم‌رسانی خلاصه</string>
+    <string name="share_header">%1$s – %2$s</string>
+    <string name="share_line">%1$s: %2$s</string>
+
+    <!-- Editor -->
+    <string name="new_entry">ثبت جدید: %1$s</string>
+    <string name="edit_entry">ویرایش: %1$s</string>
+    <string name="duration_minutes">مدت (دقیقه)</string>
+    <string name="amount_ml">مقدار (میلی‌لیتر)</string>
+    <string name="temperature_c">دما (درجهٔ سانتی‌گراد)</string>
+    <string name="note">یادداشت</string>
+    <string name="medicine_hint">نام و مقدار دارو</string>
+    <string name="food_hint">چه خورد؟</string>
+    <string name="start_timer">شروع زمان‌سنج</string>
+    <string name="save">ذخیره</string>
+    <string name="cancel">انصراف</string>
+    <string name="delete">حذف</string>
+    <string name="edit">ویرایش</string>
+    <string name="timer_running_since">زمان‌سنج از %1$s روشن است</string>
+    <string name="error_number">یک عدد وارد کنید، مانند ۳٫۵ یا 3.5</string>
+    <string name="error_required">الزامی</string>
+    <string name="error_duration">مدت را به دقیقه وارد کنید یا زمان‌سنج را روشن کنید</string>
+    <string name="delete_entry_title">این مورد حذف شود؟</string>
+    <string name="delete_entry_text">این کار برگشت‌پذیر نیست.</string>
+
+    <!-- History -->
+    <string name="filter_all">همه</string>
+    <string name="history_empty">هنوز چیزی ثبت نشده است.</string>
+    <string name="history_empty_filtered">موردی از نوع‌های انتخاب‌شده نیست.</string>
+
+    <!-- Stats -->
+    <string name="stats_feeds">دفعات شیر در روز</string>
+    <string name="stats_bottle">شیشه شیر (میلی‌لیتر در روز)</string>
+    <string name="stats_sleep">خواب (ساعت در روز)</string>
+    <string name="stats_diapers">پوشک در روز</string>
+    <string name="stats_today_vs_avg">امروز: %1$s، میانگین ۶ روز: %2$s</string>
+    <string name="stats_schedule">ریتم روزانه (۲۴ ساعت)</string>
+    <string name="legend_sleep">خواب</string>
+    <string name="legend_feed">شیر و غذا</string>
+    <string name="legend_diaper">پوشک</string>
+    <string name="legend_today">امروز</string>
+    <string name="legend_average">میانگین ۶ روز گذشته</string>
+
+    <!-- Growth -->
+    <string name="chart_weight_for_age">وزن</string>
+    <string name="chart_length_for_age">قد</string>
+    <string name="chart_head_for_age">دور سر</string>
+    <string name="chart_weight_for_length">وزن برای قد</string>
+    <string name="corrected_age">سن اصلاح‌شده</string>
+    <string name="corrected_age_info">تولد %1$s زودتر از موعد: تا ۲۴ ماهگی بر پایهٔ سن اصلاح‌شده رسم می‌شود.</string>
+    <string name="weeks_days">%1$s و %2$s</string>
+    <plurals name="weeks">
+        <item quantity="one">%d هفته</item>
+        <item quantity="other">%d هفته</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d روز</item>
+        <item quantity="other">%d روز</item>
+    </plurals>
+    <string name="add_measurement">افزودن اندازه‌گیری</string>
+    <string name="edit_measurement">ویرایش اندازه‌گیری</string>
+    <string name="weight_kg">وزن (کیلوگرم)</string>
+    <string name="length_cm">قد (سانتی‌متر)</string>
+    <string name="head_cm">دور سر (سانتی‌متر)</string>
+    <string name="error_one_value">دست‌کم یک اندازه وارد کنید</string>
+    <string name="measurements">اندازه‌گیری‌ها</string>
+    <string name="no_measurements">هنوز اندازه‌ای ثبت نشده است.</string>
+    <!-- "percentile 62": Persian needs no ordinal ending here, so the four ordinals are the bare number. -->
+    <string name="percentile">صدک %1$s</string>
+    <string name="percentile_below">پایین‌تر از صدک ۰٫۱</string>
+    <string name="percentile_above">بالاتر از صدک ۹۹٫۹</string>
+    <string name="beyond_3sd">بیش از ۳ انحراف معیار – لطفاً بررسی کنید</string>
+    <string name="outside_reference">خارج از محدودهٔ سن یا قد نمودار</string>
+    <string name="ordinal_st">%1$s</string>
+    <string name="ordinal_nd">%1$s</string>
+    <string name="ordinal_rd">%1$s</string>
+    <string name="ordinal_th">%1$s</string>
+    <string name="age_axis_months">سن (ماه)</string>
+    <string name="age_axis_years">سن (سال)</string>
+    <string name="length_axis">قد (سانتی‌متر)</string>
+    <string name="growth_disclaimer">این نمودارها فقط برای آگاهی هستند و جای توصیهٔ پزشک، ماما یا مراقب سلامت را نمی‌گیرند.</string>
+    <string name="growth_source_who">استاندارد رشد کودکان سازمان جهانی بهداشت (WHO، ۲۰۰۶) تا ۵ سالگی و سپس مرجع ۲۰۰۷ همان سازمان (وزن تا ۱۰ سالگی، قد تا ۱۹ سالگی؛ خط‌چین در ۵ سالگی). خط‌ها: صدک‌های ۳، ۱۵، ۵۰، ۸۵ و ۹۷؛ ناحیهٔ رنگی: بیش از ۲ انحراف معیار از میانه.</string>
+    <string name="growth_source_cdc">نمودارهای رشد ۲۰۰۰ مرکز CDC آمریکا: نمودار نوزادان تا ۲ سالگی و سپس ۲ تا ۲۰ سالگی (خط‌چین در ۲ سالگی)؛ دور سر تا ۳ سالگی. خط‌ها: صدک‌های ۳، ۱۵، ۵۰، ۸۵ و ۹۷؛ ناحیهٔ رنگی: بیش از ۲ انحراف معیار از میانه.</string>
+    <string name="wfl_note">در نمودار وزن برای قد، اندازه‌های پیش از ۲ سالگی به کار می‌روند.</string>
+    <string name="wfl_note_cdc">در نمودار وزن برای قد، اندازه‌های پیش از ۳ سالگی به کار می‌روند.</string>
+    <string name="growth_reference">نمودار رشد</string>
+    <string name="reference_who">WHO</string>
+    <string name="reference_cdc">CDC (آمریکا)</string>
+    <string name="growth_reference_text">خود CDC برای کودکان زیر ۲ سال، در آمریکا هم، نمودارهای WHO را توصیه می‌کند؛ نمودارهای خودش آنجا برای کودکان بزرگ‌تر به کار می‌روند.</string>
+    <!-- Measurement list. Persian has no usual one-letter abbreviations, and these words are short. -->
+    <string name="abbr_weight">وزن</string>
+    <string name="abbr_height">قد</string>
+    <string name="abbr_head">دور سر</string>
+    <string name="abbr_legend">صدک‌ها بر پایهٔ نمودار انتخاب‌شده هستند.</string>
+    <string name="age_short">سن: %1$s</string>
+    <string name="zoom_in">بزرگ‌نمایی</string>
+    <string name="zoom_out">کوچک‌نمایی</string>
+    <string name="zoom_reset">اندازهٔ اصلی</string>
+    <string name="zoom_hint">برای بزرگ‌نمایی دو انگشت را باز کنید یا دو بار ضربه بزنید؛ سپس برای جابه‌جایی بکشید.</string>
+    <string name="measurement_note">نام یا یادداشت (اختیاری)</string>
+    <string name="age_months_days">%1$d ماه و %2$d روز</string>
+    <string name="age_years_months">%1$d سال و %2$d ماه</string>
+
+    <!-- Babies -->
+    <string name="edit_baby">ویرایش کودک</string>
+    <string name="name">نام</string>
+    <string name="birth_date">تاریخ تولد</string>
+    <string name="due_date">تاریخ موعد زایمان (اگر زودتر به دنیا آمده)</string>
+    <string name="due_date_none">تعیین نشده</string>
+    <string name="clear">پاک کردن</string>
+    <string name="sex">جنسیت (برای نمودار رشد)</string>
+    <string name="sex_male">پسر</string>
+    <string name="sex_female">دختر</string>
+    <string name="delete_baby_title">حذف %1$s؟</string>
+    <string name="delete_baby_text">همهٔ موارد و اندازه‌گیری‌های این کودک حذف می‌شود. این کار برگشت‌پذیر نیست.</string>
+    <string name="born">تولد: %1$s</string>
+    <string name="babies">کودکان</string>
+
+    <!-- Settings -->
+    <string name="reminders">یادآوری شیر</string>
+    <string name="reminders_text">وقتی از شروع آخرین شیر این مدت گذشت، خبر بده.</string>
+    <string name="reminder_interval">یادآوری پس از</string>
+    <string name="language">زبان</string>
+    <string name="language_text">زبان جوجه همان زبان گوشی است. می‌توانید فقط برای جوجه زبان دیگری انتخاب کنید.</string>
+    <string name="language_change">تغییر زبان</string>
+    <string name="calendar">تقویم</string>
+    <string name="calendar_auto">خودکار</string>
+    <string name="calendar_gregorian">میلادی</string>
+    <string name="calendar_persian">خورشیدی</string>
+    <string name="calendar_example">امروز: %1$s. در حالت خودکار، وقتی زبان فارسی باشد تقویم خورشیدی به کار می‌رود.</string>
+    <string name="reminder_permission_denied">اعلان‌های جوجه خاموش است. برای دریافت یادآوری، آن‌ها را در تنظیمات گوشی روشن کنید.</string>
+    <string name="reminder_channel">یادآوری شیر</string>
+    <string name="reminder_title">وقت شیر %1$s است؟</string>
+    <string name="reminder_text">شروع آخرین شیر: %1$s (%2$s پیش).</string>
+    <string name="backup">پشتیبان‌گیری</string>
+    <string name="backup_text">همهٔ اطلاعات را در یک فایل JSON ذخیره کنید یا آن را روی این گوشی یا گوشی دیگری بازیابی کنید.</string>
+    <string name="export_backup">ذخیرهٔ پشتیبان</string>
+    <string name="import_backup">بازیابی</string>
+    <string name="import_confirm_title">همهٔ اطلاعات جایگزین شود؟</string>
+    <string name="import_confirm_text">با بازیابی، همهٔ کودکان، موارد و اندازه‌گیری‌های این گوشی حذف و اطلاعات فایل پشتیبان جایگزین آن‌ها می‌شود.</string>
+    <string name="import_replace">جایگزینی</string>
+    <string name="export_done">پشتیبان ذخیره شد (%1$s).</string>
+    <string name="import_done">پشتیبان بازیابی شد: %1$s، %2$s.</string>
+    <plurals name="n_entries">
+        <item quantity="one">%d مورد</item>
+        <item quantity="other">%d مورد</item>
+    </plurals>
+    <plurals name="n_babies">
+        <item quantity="one">%d کودک</item>
+        <item quantity="other">%d کودک</item>
+    </plurals>
+    <string name="backup_failed">پشتیبان‌گیری یا بازیابی انجام نشد: %1$s</string>
+    <string name="backup_invalid">این فایل پشتیبان معتبر جوجه نیست یا با نسخهٔ جدیدتری از جوجه ساخته شده است.</string>
+    <string name="about">درباره</string>
+    <string name="about_version">نسخهٔ %1$s</string>
+    <string name="about_privacy">جوجه به اینترنت دسترسی ندارد و هیچ تبلیغ یا ابزار آمارگیری ندارد. اطلاعات شما از این گوشی خارج نمی‌شود، مگر اینکه خودتان پشتیبان بگیرید.</string>
+    <string name="about_license">جوجه نرم‌افزار آزاد است: می‌توانید آن را طبق مجوز عمومی همگانی گنو (GNU GPL) منتشرشده از سوی بنیاد نرم‌افزار آزاد، نسخهٔ ۳ یا به انتخاب خودتان هر نسخهٔ بعدی، بازنشر کنید یا تغییر دهید. این برنامه بدون هیچ‌گونه ضمانتی عرضه می‌شود؛ برای جزئیات متن مجوز را ببینید.</string>
+    <string name="about_data">نمودارهای رشد: استاندارد رشد کودکان ۲۰۰۶ و مرجع ۲۰۰۷ سازمان جهانی بهداشت، از بسته‌های anthro و anthroplus آن سازمان (GPL-3.0)؛ نمودارهای رشد ۲۰۰۰ مرکز CDC (مالکیت عمومی). جوجه به WHO یا CDC وابسته نیست و مورد تأیید آن‌ها هم نیست.</string>
+    <string name="about_icons">برخی نمادها از Material Icons گوگل هستند (مجوز Apache 2.0).</string>
+</resources>

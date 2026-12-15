@@ -1,0 +1,4 @@
+- Persian (فارسی) translation
+- Choose a language for Jooje only (Android 13+): Settings > Language
+- Fixed: numbers typed or shown with Persian digits (۳٫۵) could not be saved
+- Percentiles, totals and chart labels use the language's own digits

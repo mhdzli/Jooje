@@ -18,9 +18,10 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.util.Locale
-import kotlin.math.roundToLong
+import kotlin.math.roundToInt
 
 /**
  * All user-visible formatting. Values are stored in metric units; every unit
@@ -32,6 +33,13 @@ object Fmt {
         NumberFormat.getNumberInstance().apply {
             maximumFractionDigits = maxFraction
             minimumFractionDigits = 0
+        }.format(value)
+
+    /** A number to prefill an input field with: like [number], but never grouped ("1200", not "1,200"). */
+    fun input(value: Double, maxFraction: Int): String =
+        NumberFormat.getNumberInstance().apply {
+            maximumFractionDigits = maxFraction
+            isGroupingUsed = false
         }.format(value)
 
     fun volume(res: Resources, ml: Double) = res.getString(R.string.unit_ml, number(ml, 1))
@@ -109,8 +117,12 @@ object Fmt {
         return "${integer(p.day)} ${persianMonth(p.month)} ${integer(p.year)}"
     }
 
+    /** Localized Gregorian dates, also with the language's own digits. */
+    private fun gregorian(style: FormatStyle): DateTimeFormatter =
+        DateTimeFormatter.ofLocalizedDate(style).withDecimalStyle(DecimalStyle.of(Locale.getDefault()))
+
     fun date(epochDay: Long): String = LocalDate.ofEpochDay(epochDay).let {
-        if (persian) persianDate(it) else it.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+        if (persian) persianDate(it) else it.format(gregorian(FormatStyle.MEDIUM))
     }
 
     fun dateOf(epochMillis: Long): String =
@@ -118,7 +130,7 @@ object Fmt {
 
     /** A full date with the weekday, for headings: "Monday, 14 December 2026" or "Monday, 23 Azar 1405". */
     fun dayHeader(date: LocalDate): String {
-        if (!persian) return date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL))
+        if (!persian) return date.format(gregorian(FormatStyle.FULL))
         val weekday = date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Locale.getDefault())
         return weekday + (if (isPersianLanguage) "، " else ", ") + persianDate(date)
     }
@@ -184,14 +196,14 @@ object Fmt {
     /** "62nd", "3rd", "0.4th"; the suffix strings can be replaced per language. */
     fun ordinal(res: Resources, value: Double): String {
         val whole = value >= 1 && value <= 99
-        val text = if (whole) value.roundToLong().toString() else number(value, 1)
+        val text = if (whole) integer(value.roundToInt()) else number(value, 1)
         if (!whole) return res.getString(R.string.ordinal_th, text)
-        val n = value.roundToLong()
+        val n = value.roundToInt()
         val id = when {
             n % 100 in 11..13 -> R.string.ordinal_th
-            n % 10 == 1L -> R.string.ordinal_st
-            n % 10 == 2L -> R.string.ordinal_nd
-            n % 10 == 3L -> R.string.ordinal_rd
+            n % 10 == 1 -> R.string.ordinal_st
+            n % 10 == 2 -> R.string.ordinal_nd
+            n % 10 == 3 -> R.string.ordinal_rd
             else -> R.string.ordinal_th
         }
         return res.getString(id, text)

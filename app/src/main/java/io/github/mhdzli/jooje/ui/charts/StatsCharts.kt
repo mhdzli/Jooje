@@ -137,7 +137,7 @@ fun ScheduleChart(events: List<Event>, days: List<LocalDate>, dayLabels: List<St
         hours.forEach { h ->
             val xx = left + h / 24f * (right - left)
             drawLine(colors.outlineVariant, Offset(xx, 0f), Offset(xx, bottom), strokeWidth = 1f)
-            val t = measurer.measure(h.toString(), labelStyle)
+            val t = measurer.measure(Fmt.integer(h), labelStyle)
             drawText(t, topLeft = Offset((xx - t.size.width / 2).coerceIn(left, right - t.size.width), bottom + 2.dp.toPx()))
         }
     }

@@ -39,9 +39,9 @@ fun GrowthDialog(initial: Growth, onDismiss: () -> Unit, onSave: (Growth) -> Uni
     val context = LocalContext.current
     val isNew = initial.id == 0L
     var date by rememberSaveable { mutableLongStateOf(initial.date) }
-    var weight by rememberSaveable { mutableStateOf(initial.weightKg?.let { Fmt.number(it, 3) } ?: "") }
-    var height by rememberSaveable { mutableStateOf(initial.heightCm?.let { Fmt.number(it, 1) } ?: "") }
-    var head by rememberSaveable { mutableStateOf(initial.headCm?.let { Fmt.number(it, 1) } ?: "") }
+    var weight by rememberSaveable { mutableStateOf(initial.weightKg?.let { Fmt.input(it, 3) } ?: "") }
+    var height by rememberSaveable { mutableStateOf(initial.heightCm?.let { Fmt.input(it, 1) } ?: "") }
+    var head by rememberSaveable { mutableStateOf(initial.headCm?.let { Fmt.input(it, 1) } ?: "") }
     var note by rememberSaveable { mutableStateOf(initial.note) }
     var showErrors by rememberSaveable { mutableStateOf(false) }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }

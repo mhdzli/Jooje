@@ -1,8 +1,12 @@
 package io.github.mhdzli.jooje.ui.screens
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.mhdzli.jooje.R
 import io.github.mhdzli.jooje.data.CalendarChoice
 import io.github.mhdzli.jooje.data.Baby
+import io.github.mhdzli.jooje.domain.BackupFormatException
 import io.github.mhdzli.jooje.domain.ReminderPlanner
 import io.github.mhdzli.jooje.ui.AppViewModel
 import io.github.mhdzli.jooje.ui.components.BabyDialog
@@ -89,7 +94,12 @@ fun SettingsScreen(vm: AppViewModel, snackbar: SnackbarHostState) {
                         ),
                     )
                 }
-                .onFailure { show(res.getString(R.string.backup_failed, it.message ?: it.javaClass.simpleName)) }
+                .onFailure {
+                    show(
+                        if (it is BackupFormatException) res.getString(R.string.backup_invalid)
+                        else res.getString(R.string.backup_failed, it.message ?: it.javaClass.simpleName),
+                    )
+                }
         }
     }
 
@@ -163,6 +173,26 @@ fun SettingsScreen(vm: AppViewModel, snackbar: SnackbarHostState) {
                         )
                     }
                 }
+            }
+        }
+
+        // Language: Android 13+ has a per-app language list, filled from the res/values-*
+        // folders (generateLocaleConfig). Older versions follow the phone's language.
+        if (Build.VERSION.SDK_INT >= 33) {
+            SectionCard(stringResource(R.string.language)) {
+                Text(stringResource(R.string.language_text), style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(
+                    onClick = {
+                        try {
+                            context.startActivity(
+                                Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.fromParts("package", context.packageName, null)),
+                            )
+                        } catch (_: ActivityNotFoundException) {
+                            // A few devices lack this screen; the phone's language still applies.
+                        }
+                    },
+                    modifier = Modifier.padding(top = 8.dp),
+                ) { Text(stringResource(R.string.language_change)) }
             }
         }
 

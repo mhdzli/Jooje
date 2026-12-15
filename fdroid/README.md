@@ -38,5 +38,5 @@ IzzyOnDroid ships the APK you build and sign yourself.
 
    To build by hand instead: `./gradlew assembleRelease` gives
    `app/build/outputs/apk/release/app-release.apk`.
-3. Once: open an inclusion request at <https://gitlab.com/IzzyOnDroid/repo/-/issues>
-   with the repository link.
+3. Once: open an inclusion request at <https://codeberg.org/IzzyOnDroid/repodata/issues>
+   (the old GitLab tracker is archived), using the app inclusion template.

@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.mhdzli.jooje.R
+import io.github.mhdzli.jooje.domain.DecimalInput
 import io.github.mhdzli.jooje.domain.PersianCalendar
 import io.github.mhdzli.jooje.domain.PersianDate
 import io.github.mhdzli.jooje.ui.format.Fmt
@@ -133,7 +134,7 @@ fun pickTime(context: Context, initial: LocalTime, onPicked: (LocalTime) -> Unit
     ).show()
 }
 
-/** A text field for numbers that accepts both "3.5" and "3,5". */
+/** A text field for numbers that accepts "3.5", "3,5" and "۳٫۵". */
 @Composable
 fun NumberField(
     value: String,
@@ -145,7 +146,7 @@ fun NumberField(
 ) {
     OutlinedTextField(
         value = value,
-        onValueChange = { text -> onValueChange(text.filter { it.isDigit() || it == '.' || it == ',' }) },
+        onValueChange = { text -> onValueChange(text.filter { it.isDigit() || DecimalInput.isSeparator(it) }) },
         label = { Text(label) },
         singleLine = true,
         isError = error != null,

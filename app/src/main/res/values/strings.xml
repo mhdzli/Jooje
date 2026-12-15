@@ -187,6 +187,9 @@
     <string name="reminders">Feeding reminders</string>
     <string name="reminders_text">Notify when this long has passed since the start of the last feed.</string>
     <string name="reminder_interval">Remind after</string>
+    <string name="language">Language</string>
+    <string name="language_text">Jooje follows the phone\'s language. You can also choose a language for Jooje only.</string>
+    <string name="language_change">Change language</string>
     <string name="calendar">Calendar</string>
     <string name="calendar_auto">Automatic</string>
     <string name="calendar_gregorian">Gregorian</string>
@@ -214,6 +217,7 @@
         <item quantity="other">%d babies</item>
     </plurals>
     <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="backup_invalid">This is not a valid Jooje backup, or it was made by a newer version of Jooje.</string>
     <string name="about">About</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_privacy">Jooje has no internet access, no ads and no analytics. Your data never leaves this phone unless you export it.</string>

@@ -190,10 +190,10 @@ private fun Totals(t: DayTotals) {
 
 /** Label/value pairs shared by the Today card and the plain-text summary. */
 private fun totalLines(res: Resources, t: DayTotals): List<Pair<String, String>> = buildList {
-    add(res.getString(R.string.total_feeds) to t.feeds.toString())
+    add(res.getString(R.string.total_feeds) to Fmt.integer(t.feeds))
     if (t.breastMillis > 0) add(res.getString(R.string.total_breast) to Fmt.duration(res, t.breastMillis))
     if (t.bottleMl > 0) add(res.getString(R.string.total_bottle) to Fmt.volume(res, t.bottleMl))
-    if (t.solids > 0) add(res.getString(R.string.total_solids) to t.solids.toString())
+    if (t.solids > 0) add(res.getString(R.string.total_solids) to Fmt.integer(t.solids))
     if (t.pumpMl > 0) add(res.getString(R.string.total_pump) to Fmt.volume(res, t.pumpMl))
     add(res.getString(R.string.total_sleep) to Fmt.duration(res, t.sleepMillis))
     add(
